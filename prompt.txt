@@ -1,0 +1,27 @@
+cập nhật phiên bản
+viết các cập nhật vào About
+Đồng bộ lên https://github.com/nguyenhobac/batchdownloader
+
+
+sửa lỗi tên file bị các ký hiệu  % (ví dụ : 02.-du%cc%9b%cc%a3-tha%cc%89o-to%cc%9b%cc%80-tri%cc%80nh-nd-qlcl-19.3)
+
+đổi màu sắc hộp thoại sang gam màu nóng dịu nhẹ
+Trên thanh tìm kiếm không tạo nét vẽ ngang rối rắm
+
+sửa text "Thay tên tệp bằng tên Moodle" thành "Làm sạch tên file" và mặc định bật
+
+thêm nút chuyển đổi ngôn ngữ anh - việt (mặc định)
+Tất cả các font đều là 10pt
+mở rộng chiều cao tab about đến hết chiều cao hộp thoại
+Thêm màu sắc dịu nhẹ cho hộp thoại
+thêm số phiên bản, tác giả lên thanh tiêu đề hộp thoại
+
+bỏ kết nốt đển github và chia sẻ
+tạo thêm tab About để cung cấp thông tin về tác giả, phiên bản, ngày cập nhật, 5 phiên bản cập nhật gần nhất, giới thiệu về Extension và hướng dẫn sử dụng từng bước, chức năng từng tab và các nút ấn
+Bổ sung têm logbox ở tab chính.
+
+đổi tên Moodle Downloader thành BatchDownloader
+Cập nhật tên tác già Jack Nguyen + tác giả gốc
+Cập nhật phiên bản mới
+Tự động quét trang web tất cả các link có chứa file  tài liệu
+Thêm check box Select All Doc để tự động chọn tất cả các file docx, pdf, doc txt để download

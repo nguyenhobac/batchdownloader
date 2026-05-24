@@ -1,0 +1,193 @@
+/* Enforce strict 10pt font size and typography globally */
+* {
+  font-size: 10pt !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Set fixed dialog dimensions and hidden overflow for body */
+body {
+  width: 420px !important;
+  height: 530px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: #faf6f4 !important; /* Gentle Warm Pastel Background */
+}
+
+/* Redesign MDL Card to occupy full body space */
+.demo-card-wide.mdl-card {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Align Title and Language Selector in Title Bar */
+.mdl-card__title {
+  position: relative !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #ebdcd6 !important;
+  flex-shrink: 0 !important;
+  padding: 12px 16px !important;
+}
+
+/* Flexbox Tab System to expand cleanly to remaining height */
+.mdl-tabs {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  height: calc(100% - 46px) !important;
+  overflow: hidden !important;
+  background-color: #faf6f4 !important; /* Soft warm tint for panels */
+}
+
+.mdl-tabs__tab-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-shrink: 0 !important;
+  height: 36px !important;
+  border-bottom: 1px solid #ebdcd6 !important;
+  background-color: #ffffff !important;
+}
+
+/* Standard Panel Sizing with scrollable body */
+.mdl-tabs__panel {
+  flex: 1 !important;
+  height: calc(100% - 36px) !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  background-color: #faf6f4 !important;
+}
+
+/* Customize Select Dropdown and scroll list */
+#resourceSelector {
+  width: 100% !important;
+  height: 11rem !important;
+  padding: .2rem .5rem !important;
+  border: 1px solid #ebdcd6 !important;
+  border-radius: .25rem !important;
+  background-color: #ffffff !important;
+  color: #6b4b3e !important; /* Soft warm brown text color */
+}
+
+/* Rounded Clean Capsule Search Bar (No bottom lines or messy outlines) */
+.mdl-textfield {
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+#search {
+  border: 1px solid #ebdcd6 !important;
+  border-radius: 20px !important;
+  background-color: #ffffff !important;
+  padding: 6px 14px !important;
+  box-sizing: border-box !important;
+  height: 32px !important;
+  color: #6b4b3e !important;
+}
+
+#search:focus {
+  border-color: #c97b63 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(201, 123, 99, 0.15) !important;
+}
+
+/* Hide MDL underlines and decorative borders completely */
+.mdl-textfield__input {
+  border: none !important;
+  border-bottom: none !important;
+}
+
+.mdl-textfield__label {
+  top: 7px !important;
+  left: 14px !important;
+  color: #a39089 !important;
+  font-weight: normal !important;
+}
+
+.mdl-textfield__label::after {
+  display: none !important;
+  background-color: transparent !important;
+}
+
+.mdl-textfield--floating-label.is-focused .mdl-textfield__label, 
+.mdl-textfield--floating-label.is-dirty .mdl-textfield__label {
+  display: none !important;
+}
+
+/* Gentle Soft WARM Accent Colors for MDL Buttons and Tabs */
+.mdl-button--colored {
+  background-color: #c97b63 !important; /* Soft warm terracotta */
+  color: #ffffff !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+  text-transform: none !important;
+}
+
+.mdl-button--colored:hover, .mdl-button--colored:active {
+  background-color: #b36c56 !important;
+}
+
+.mdl-tabs__tab {
+  height: 36px !important;
+  line-height: 36px !important;
+  text-transform: none !important;
+  color: #a39089 !important;
+  font-weight: bold !important;
+}
+
+.mdl-tabs__tab.is-active {
+  color: #c97b63 !important;
+}
+
+.mdl-tabs__tab.is-active::after {
+  background: #c97b63 !important;
+  height: 2px !important;
+}
+
+/* Soft WARM Color overrides for Checkbox checkmarks */
+.mdl-checkbox.is-checked .mdl-checkbox__tick-outline {
+  background: #c97b63 !important;
+}
+
+.mdl-checkbox.is-checked .mdl-checkbox__box-outline {
+  border: 2px solid #c97b63 !important;
+}
+
+.mdl-checkbox__ripple-container .mdl-ripple {
+  background: #c97b63 !important;
+}
+
+/* Styled real-time monospaced log box with warm tone */
+#logBox {
+  border: 1px solid #ebdcd6 !important;
+  background-color: #fffdfb !important;
+  border-radius: 4px !important;
+  color: #6b4b3e !important;
+}
+
+/* Scrollbar Customization for modern premium warm look */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf6f4 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ebdcd6 !important;
+  border-radius: 3px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c97b63 !important;
+}

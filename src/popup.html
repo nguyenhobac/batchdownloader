@@ -1,0 +1,131 @@
+<meta charset="UTF-8">
+<!doctype html>
+<html>
+    <head>
+        <title>BatchDownloader</title>
+        <link rel="stylesheet"  type="text/css" href="../css/style.css">
+        <link rel="stylesheet" href="../css/material.min.css">
+        <script src="../css/material.min.js"></script>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+        <script src="./popup.js"></script>
+    </head>
+    <body>
+      <div class="demo-card-wide mdl-card mdl-shadow--2dp">
+        <div class="mdl-card__title" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+          <h2 id="main-title" class="mdl-card__title-text" style="font-weight: bold; margin: 0; flex: 1;">
+            BatchDownloader v2.1.0
+            <span id="subtitle-text" style="font-weight: normal; margin-left: 6px; opacity: 0.7;">bởi Jack Nguyen & Harsil Patel</span>
+          </h2>
+          <div class="lang-switch" style="display: flex; font-weight: bold; cursor: pointer; user-select: none; flex-shrink: 0; margin-left: 8px;">
+            <span id="langVI" style="color: #637b96; border-bottom: 2px solid #637b96; padding-bottom: 1px; margin-right: 6px;">VI</span>
+            <span id="langEN" style="color: #aaa; padding-bottom: 1px;">EN</span>
+          </div>
+        </div>
+
+        <div class="mdl-tabs mdl-js-tabs mdl-js-ripple-effect" style="width: 100%;">
+          <div class="mdl-tabs__tab-bar" style="justify-content: flex-start; height: 36px; padding-left: 16px;">
+              <a href="#downloader-panel" id="downloader-tab-link" class="mdl-tabs__tab is-active">Trình tải</a>
+              <a href="#about-panel" id="about-tab-link" class="mdl-tabs__tab">Thông tin</a>
+          </div>
+
+          <!-- Downloader Panel -->
+          <div class="mdl-tabs__panel is-active" id="downloader-panel" style="padding: 12px 16px 16px 16px;">
+            <small id="drag-hint" style="color: #666; display: block; margin-bottom: 4px;">Nhấp và kéo hoặc giữ phím ⌘/Ctrl để chọn nhiều tệp:</small>
+            
+            <div style="width: 100%;">
+                <div class="mdl-textfield mdl-js-textfield" style="width: 100%; padding: 0 0 6px 0;">
+                  <input class="mdl-textfield__input" type="text" id="search" style="padding: 4px 0;">
+                  <label id="search-label" class="mdl-textfield__label" for="search" style="top: 4px;">tìm kiếm... (hỗ trợ regex)</label>
+                </div>
+            </div>
+
+            <select multiple class="mdl-textfield__input" id="resourceSelector" style="margin-bottom: 8px;">
+            </select>
+
+            <div style="zoom: 0.95; text-align: left; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px;">
+              <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="organize">
+                <input type="checkbox" id="organize" class="mdl-checkbox__input" checked>
+                <span id="organize-label" class="mdl-checkbox__label">Sắp xếp vào thư mục (thử nghiệm)</span>
+              </label>
+              <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="replaceFilename">
+                <input type="checkbox" id="replaceFilename" class="mdl-checkbox__input" checked>
+                <span id="replaceFilename-label" class="mdl-checkbox__label">Làm sạch tên file</span>
+              </label>
+              <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="selectAllDoc">
+                <input type="checkbox" id="selectAllDoc" class="mdl-checkbox__input">
+                <span id="selectAllDoc-label" class="mdl-checkbox__label">Chọn tất cả tài liệu (docx, pdf, doc, txt)</span>
+              </label>
+            </div>
+
+            <div id="footer" style="text-align: left; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored" id="downloadResources" style="height: 32px; line-height: 32px; padding: 0 16px;">Tải xuống</button>
+            </div>
+
+            <!-- Monospaced real-time Log Box -->
+            <div id="logBox" style="padding: 6px 10px; height: 85px; overflow-y: auto; font-family: monospace; text-align: left; line-height: 1.4; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);">
+              <div id="log-initial-msg" style="color: #888; font-style: italic;">[Hệ thống] Đang khởi tạo BatchDownloader v2.0.0...</div>
+            </div>
+
+            <div hidden='hidden' id="feedbackDiv" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                <small id="feedbackPrompt" style="display: block; margin-bottom: 4px;">Bạn vừa tải xuống tệp thứ 50 bằng công cụ này! 🎉 <br/> Hãy cân nhắc đánh giá tiện ích này để giúp các học viên khác dễ dàng tìm thấy.</small>
+                <button class="mdl-button mdl-js-button mdl-button--primary" id="nah" style="min-width: 0; padding: 0 8px;">Không!</button>
+                <button class="mdl-button mdl-js-button mdl-button--accent" id="sure" style="min-width: 0; padding: 0 8px; float: right;">Được chứ!</button>
+            </div>
+          </div>
+
+          <!-- About Panel -->
+          <div class="mdl-tabs__panel" id="about-panel" style="padding: 16px; text-align: left; box-sizing: border-box;">
+            <h4 id="about-title" style="font-weight: bold; margin: 0 0 6px 0; color: #637b96; border-bottom: 1px solid #637b96; padding-bottom: 3px;">Giới thiệu BatchDownloader</h4>
+            <p id="about-desc" style="margin: 0 0 10px 0; text-align: justify;">
+              <strong>BatchDownloader</strong> là một tiện ích mở rộng trình duyệt mạnh mẽ, dung lượng nhẹ được thiết kế để giúp học viên và các chuyên gia tải xuống hàng loạt tệp, tài liệu và tài nguyên từ cổng Moodle và các trang web chung chỉ bằng một cú nhấp chuột.
+            </p>
+
+            <h5 id="about-prod-info" style="font-weight: bold; margin: 0 0 4px 0; color: #333;">Thông tin sản phẩm</h5>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+              <tr style="border-bottom: 1px solid #eee;">
+                <td id="about-authors-lbl" style="padding: 3px 0; font-weight: bold; color: #666;">Tác giả:</td>
+                <td style="padding: 3px 0; text-align: right; color: #222;">Jack Nguyen & Harsil Patel</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #eee;">
+                <td id="about-version-lbl" style="padding: 3px 0; font-weight: bold; color: #666;">Phiên bản hiện tại:</td>
+                <td style="padding: 3px 0; text-align: right; color: #222;">2.0.0 (MV3)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #eee;">
+                <td id="about-updated-lbl" style="padding: 3px 0; font-weight: bold; color: #666;">Cập nhật lần cuối:</td>
+                <td style="padding: 3px 0; text-align: right; color: #222;">2026-05-24</td>
+              </tr>
+            </table>
+
+            <h5 id="about-how-to-use" style="font-weight: bold; margin: 0 0 4px 0; color: #333;">Hướng dẫn sử dụng (Từng bước)</h5>
+            <ol style="margin: 0 0 10px 0; padding-left: 16px;">
+              <li id="about-step1" style="margin-bottom: 3px;">Mở khóa học của bạn trên <strong>Moodle</strong> hoặc truy cập <strong>bất kỳ trang web nào</strong> có liên kết tệp tin.</li>
+              <li id="about-step2" style="margin-bottom: 3px;">Nhấp vào biểu tượng <strong>BatchDownloader</strong> trên thanh công cụ của trình duyệt để mở cửa sổ.</li>
+              <li id="about-step3" style="margin-bottom: 3px;">Chọn các tệp cần tải từ danh sách. Sử dụng **thanh tìm kiếm** để lọc nhanh các mục, hoặc tích chọn **Select All Doc** để tự động chọn tất cả PDF, Word và văn bản.</li>
+              <li id="about-step4" style="margin-bottom: 3px;">Chọn các tùy chọn tải xuống theo ý muốn (ví dụ như sắp xếp tệp vào thư mục).</li>
+              <li id="about-step5" style="margin-bottom: 3px;">Nhấp **Download** và theo dõi tiến trình trong thời gian thực tại Status Log. Vui lòng giữ cửa sổ mở cho đến khi quá trình tải xuống bắt đầu!</li>
+            </ol>
+
+            <h5 id="about-guide-title" style="font-weight: bold; margin: 0 0 4px 0; color: #333;">Chức năng của Tab & Nút ấn</h5>
+            <ul style="margin: 0 0 10px 0; padding-left: 16px;">
+              <li id="about-guide-dl" style="margin-bottom: 3px;"><strong>Tab Downloader:</strong> Bảng điều khiển chính để quét, lọc và tải xuống tệp tin.</li>
+              <li id="about-guide-ab" style="margin-bottom: 3px;"><strong>Tab About:</strong> Hiển thị hướng dẫn, nhật ký cập nhật và thông tin tác giả.</li>
+              <li id="about-guide-sh" style="margin-bottom: 3px;"><strong>Tìm kiếm (Regex):</strong> Tự động ẩn các tệp không khớp với chuỗi tìm kiếm hoặc biểu thức chính quy.</li>
+              <li id="about-guide-og" style="margin-bottom: 3px;"><strong>Sắp xếp vào thư mục:</strong> Gom nhóm các tệp tải xuống vào các thư mục con tương ứng với tên khóa học hoặc tiêu đề trang web.</li>
+              <li id="about-guide-rp" style="margin-bottom: 3px;"><strong>Làm sạch tên file:</strong> Chuyển đổi các chuỗi ký tự hash phức tạp của máy chủ thành tiêu đề khối Moodle rõ ràng.</li>
+              <li id="about-guide-sa" style="margin-bottom: 3px;"><strong>Chọn tất cả tài liệu:</strong> Chọn hoặc bỏ chọn nhanh tất cả các tệp `.docx`, `.pdf`, `.doc` và `.txt`.</li>
+              <li id="about-guide-lg" style="margin-bottom: 3px;"><strong>Status Log:</strong> Nhật ký hiển thị các hành động hệ thống và trạng thái tải xuống theo thời gian thực.</li>
+            </ul>
+
+            <h5 id="about-updates-title" style="font-weight: bold; margin: 0 0 4px 0; color: #333;">5 Phiên bản cập nhật gần nhất</h5>
+            <ul id="about-updates-list" style="margin: 0; padding-left: 16px; color: #555;">
+              <li id="about-up1" style="margin-bottom: 3px;"><strong>v2.1.0 (2026-05-24):</strong> Thêm công tắc chuyển ngôn ngữ Việt - Anh, đồng bộ font 10pt toàn giao diện, đổi sang tông màu ấm dịu, thiết kế ô tìm kiếm dạng viên thuốc không đường gạch chân và sửa lỗi mã hóa tên file tiếng Việt có dấu dạng tổ hợp (NFC).</li>
+              <li id="about-up2" style="margin-bottom: 3px;"><strong>v2.0.0 (2026-05-24):</strong> Chuyển sang Manifest V3, đổi tên thành BatchDownloader, cập nhật thông tin tác giả, thêm giao diện tab, tích hợp Logbox thời gian thực, thêm nút chọn tất cả tài liệu và bổ sung cơ chế quét liên kết tài liệu trang thường.</li>
+              <li id="about-up3" style="margin-bottom: 3px;"><strong>v1.5.3:</strong> Sửa lỗi phân giải URL tải thư mục php Moodle.</li>
+              <li id="about-up4" style="margin-bottom: 3px;"><strong>v1.5.2:</strong> Xử lý bảng tài nguyên lồng nhau trong các phiên bản Moodle core mới hơn.</li>
+              <li id="about-up5" style="margin-bottom: 3px;"><strong>v1.5.1:</strong> Thêm các nút tùy biến tên tệp tin tải về.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </body>
+</html>
