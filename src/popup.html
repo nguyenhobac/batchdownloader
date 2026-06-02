@@ -13,7 +13,7 @@
       <div class="demo-card-wide mdl-card mdl-shadow--2dp">
         <div class="mdl-card__title" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
           <h2 id="main-title" class="mdl-card__title-text" style="font-weight: bold; margin: 0; flex: 1;">
-            BatchDownloader v2.1.0
+            BatchDownloader v2.2.0
             <span id="subtitle-text" style="font-weight: normal; margin-left: 6px; opacity: 0.7;">bởi Jack Nguyen & Harsil Patel</span>
           </h2>
           <div class="lang-switch" style="display: flex; font-weight: bold; cursor: pointer; user-select: none; flex-shrink: 0; margin-left: 8px;">
@@ -32,15 +32,38 @@
           <div class="mdl-tabs__panel is-active" id="downloader-panel" style="padding: 12px 16px 16px 16px;">
             <small id="drag-hint" style="color: #666; display: block; margin-bottom: 4px;">Nhấp và kéo hoặc giữ phím ⌘/Ctrl để chọn nhiều tệp:</small>
             
-            <div style="width: 100%;">
-                <div class="mdl-textfield mdl-js-textfield" style="width: 100%; padding: 0 0 6px 0;">
+            <!-- Custom Styled Square Ext Input Box -->
+            <div style="margin-bottom: 8px;">
+              <label id="extInput-label" style="display: block; font-size: 11px; font-weight: bold; color: #555; margin-bottom: 4px;">Đuôi file để chọn nhanh (cách nhau bằng dấu phẩy):</label>
+              <input type="text" id="extInput" value="pdf, docx, doc, txt, xlsx, xls" style="width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 12px; outline: none; background: #fafafa; transition: border 0.2s;" onfocus="this.style.borderColor='#637b96'" onblur="this.style.borderColor='#ccc'">
+            </div>
+
+            <!-- Monospaced/Standard Search Box with Refresh button beside it -->
+            <div style="width: 100%; display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px;">
+                <div class="mdl-textfield mdl-js-textfield" style="flex: 1; padding: 0 0 4px 0;">
                   <input class="mdl-textfield__input" type="text" id="search" style="padding: 4px 0;">
                   <label id="search-label" class="mdl-textfield__label" for="search" style="top: 4px;">tìm kiếm... (hỗ trợ regex)</label>
                 </div>
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--accent" id="refreshList" title="Khởi tạo lại & quét trang" style="height: 28px; line-height: 28px; padding: 0 10px; font-size: 11px; text-transform: none; min-width: 0; display: flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+                  <i class="material-icons" style="font-size: 14px;">&#xe5d5;</i>
+                  <span id="refreshBtnText">Refresh</span>
+                </button>
             </div>
 
             <select multiple class="mdl-textfield__input" id="resourceSelector" style="margin-bottom: 8px;">
             </select>
+
+            <!-- Root Folder Input Box & Checkbox -->
+            <div style="zoom: 0.95; text-align: left; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; border: 1px dashed #ccc; padding: 8px; border-radius: 4px; background: #fafafa;">
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <label id="rootDir-label" style="font-size: 11px; font-weight: bold; color: #555;">Tên thư mục gốc lưu trữ (tùy chọn):</label>
+                <input type="text" id="rootDirInput" placeholder="Ví dụ: TaiLieuMonHoc" style="width: 100%; box-sizing: border-box; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 11px; outline: none;">
+              </div>
+              <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="useRootDir" id="useRootDirContainer" style="margin-top: 2px; opacity: 0.5; pointer-events: none;">
+                <input type="checkbox" id="useRootDir" class="mdl-checkbox__input" disabled>
+                <span id="useRootDir-label" class="mdl-checkbox__label" style="font-size: 11px;">Lưu vào thư mục gốc đã nhập</span>
+              </label>
+            </div>
 
             <div style="zoom: 0.95; text-align: left; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px;">
               <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="organize">
@@ -51,14 +74,23 @@
                 <input type="checkbox" id="replaceFilename" class="mdl-checkbox__input" checked>
                 <span id="replaceFilename-label" class="mdl-checkbox__label">Làm sạch tên file</span>
               </label>
-              <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect" for="selectAllDoc">
-                <input type="checkbox" id="selectAllDoc" class="mdl-checkbox__input">
-                <span id="selectAllDoc-label" class="mdl-checkbox__label">Chọn tất cả tài liệu (docx, pdf, doc, txt)</span>
-              </label>
             </div>
 
-            <div id="footer" style="text-align: left; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored" id="downloadResources" style="height: 32px; line-height: 32px; padding: 0 16px;">Tải xuống</button>
+            <!-- Group of Selection Action Buttons -->
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;">
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" id="selectAllDoc" style="height: 28px; line-height: 28px; padding: 0 8px; font-size: 11px; text-transform: none; min-width: 0; background-color: #637b96; color: white;">
+                Select All
+              </button>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" id="invertSelection" style="height: 28px; line-height: 28px; padding: 0 8px; font-size: 11px; text-transform: none; min-width: 0;">
+                Invert
+              </button>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" id="noneSelection" style="height: 28px; line-height: 28px; padding: 0 8px; font-size: 11px; text-transform: none; min-width: 0;">
+                None
+              </button>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored" id="downloadResources" style="height: 28px; line-height: 28px; padding: 0 12px; font-size: 11px; text-transform: none; min-width: 0; margin-left: auto;">Tải xuống</button>
+            </div>
+
+            <div id="footer" style="text-align: left; display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
             </div>
 
             <!-- Monospaced real-time Log Box -->
@@ -88,11 +120,11 @@
               </tr>
               <tr style="border-bottom: 1px solid #eee;">
                 <td id="about-version-lbl" style="padding: 3px 0; font-weight: bold; color: #666;">Phiên bản hiện tại:</td>
-                <td style="padding: 3px 0; text-align: right; color: #222;">2.0.0 (MV3)</td>
+                <td style="padding: 3px 0; text-align: right; color: #222;">2.2.0 (MV3)</td>
               </tr>
               <tr style="border-bottom: 1px solid #eee;">
                 <td id="about-updated-lbl" style="padding: 3px 0; font-weight: bold; color: #666;">Cập nhật lần cuối:</td>
-                <td style="padding: 3px 0; text-align: right; color: #222;">2026-05-24</td>
+                <td style="padding: 3px 0; text-align: right; color: #222;">2026-06-02</td>
               </tr>
             </table>
 

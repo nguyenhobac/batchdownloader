@@ -3,7 +3,7 @@
 
   "name": "BatchDownloader",
   "description": "A chrome extension for batch downloading documents & resources from Moodle and other web pages",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": "Jack Nguyen & Harsil Patel",
   "icons": {
     "16": "assets/icon16.png",
